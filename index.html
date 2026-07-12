@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 북중미 월드컵 토너먼트 대진표</title>
+<style>
+  :root{
+    --bg:#F3F6F4;
+    --card:#FFFFFF;
+    --ink:#15211B;
+    --muted:#63736A;
+    --line:#C7D2CB;
+    --card-line:#D8E0DA;
+    --gold:#9A7B24;
+    --gold-bright:#B8933A;
+    --gold-tint:rgba(154,123,36,.10);
+    --host-red:#C6394A;
+    --host-green:#1F8A5B;
+    --host-blue:#2C5FA8;
+    --stub:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0C1310;
+      --card:#16201B;
+      --ink:#E9F0EB;
+      --muted:#8DA095;
+      --line:#31423A;
+      --card-line:#28362F;
+      --gold:#D6B25C;
+      --gold-bright:#E4C476;
+      --gold-tint:rgba(214,178,92,.12);
+      --host-red:#E06A78;
+      --host-green:#4FB584;
+      --host-blue:#6E97D6;
+    }
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+    line-height:1.5;
+  }
+
+  header{
+    max-width:1100px;
+    margin:0 auto;
+    padding:44px 24px 28px;
+  }
+  .eyebrow{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:0 0 10px;
+  }
+  h1{
+    margin:0 0 14px;
+    font-size:clamp(28px,5vw,44px);
+    font-weight:800;
+    letter-spacing:-.01em;
+    text-wrap:balance;
+  }
+  .tricolor{
+    display:flex;
+    width:132px;
+    height:5px;
+    border-radius:3px;
+    overflow:hidden;
+    margin:0 0 16px;
+  }
+  .tricolor i{flex:1}
+  .tricolor i:nth-child(1){background:var(--host-red)}
+  .tricolor i:nth-child(2){background:var(--host-green)}
+  .tricolor i:nth-child(3){background:var(--host-blue)}
+  .status{
+    margin:0;
+    font-size:15px;
+    color:var(--muted);
+    max-width:62ch;
+  }
+  .status strong{color:var(--ink);font-weight:700}
+
+  .scroll-hint{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 24px 8px;
+    font-size:12px;
+    letter-spacing:.08em;
+    color:var(--muted);
+  }
+
+  .bracket-scroll{
+    overflow-x:auto;
+    padding:8px 24px 40px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .bracket-inner{
+    width:max-content;
+    margin:0 auto;
+  }
+  .round-heads,
+  .bracket{
+    display:grid;
+    grid-template-columns:repeat(9,200px);
+    column-gap:32px;
+  }
+  .round-heads{margin-bottom:14px}
+  .rh{
+    text-align:center;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.14em;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+  .rh small{
+    display:block;
+    font-weight:400;
+    letter-spacing:.02em;
+    margin-top:2px;
+    text-transform:none;
+  }
+  .rh.center{color:var(--gold)}
+
+  .col{
+    display:flex;
+    flex-direction:column;
+    height:860px;
+  }
+  .matchup{
+    flex:1;
+    display:flex;
+    align-items:center;
+    position:relative;
+  }
+  .match{
+    width:100%;
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--card-line);
+    border-radius:8px;
+    box-shadow:0 1px 2px rgba(10,20,15,.06);
+  }
+  .team{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 10px;
+    font-size:13.5px;
+  }
+  .team + .team{border-top:1px solid var(--card-line)}
+  .flag{
+    width:23px;
+    height:16px;
+    flex:none;
+    object-fit:cover;
+    border-radius:3px;
+    border:1px solid rgba(0,0,0,.18);
+    background:var(--card-line);
+  }
+  .flag.tbd{
+    border:1px dashed var(--line);
+    background:transparent;
+  }
+  .name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .score{
+    min-width:18px;
+    text-align:right;
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  .team.win .name{font-weight:700}
+  .team.win .score{color:var(--gold)}
+  .team.lose{color:var(--muted)}
+  .team.lose .flag{opacity:.5;filter:saturate(.6)}
+  .note{
+    padding:4px 10px 6px;
+    border-top:1px dashed var(--card-line);
+    font-size:11px;
+    color:var(--muted);
+  }
+  .match.next{border-color:var(--gold);background:linear-gradient(0deg,var(--gold-tint),var(--gold-tint)),var(--card)}
+  .match.next .note{border-top-style:solid;color:var(--gold)}
+  .match.next .team{font-weight:600}
+
+  /* ── 연결선 ── */
+  .L .matchup::after{
+    content:'';position:absolute;right:calc(-1 * var(--stub));
+    top:50%;width:var(--stub);height:2px;background:var(--line);
+  }
+  .L.join .matchup:nth-child(odd)::before{
+    content:'';position:absolute;right:calc(-1 * var(--stub));
+    top:50%;height:100%;width:2px;background:var(--line);
+  }
+  .L.in .match::before{
+    content:'';position:absolute;left:calc(-1 * var(--stub));
+    top:50%;width:var(--stub);height:2px;background:var(--line);
+  }
+  .R .matchup::after{
+    content:'';position:absolute;left:calc(-1 * var(--stub));
+    top:50%;width:var(--stub);height:2px;background:var(--line);
+  }
+  .R.join .matchup:nth-child(odd)::before{
+    content:'';position:absolute;left:calc(-1 * var(--stub));
+    top:50%;height:100%;width:2px;background:var(--line);
+  }
+  .R.in .match::before{
+    content:'';position:absolute;right:calc(-1 * var(--stub));
+    top:50%;width:var(--stub);height:2px;background:var(--line);
+  }
+
+  /* ── 결승 컬럼 ── */
+  .col.final{
+    display:grid;
+    grid-template-rows:1fr auto 1fr;
+    height:860px;
+  }
+  .champion{
+    align-self:end;
+    justify-self:center;
+    text-align:center;
+    padding-bottom:26px;
+  }
+  .trophy{display:block;margin:0 auto 8px}
+  .champion .label{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  .champion .tbd-txt{font-size:12px;color:var(--muted);margin-top:2px}
+  .final-wrap{position:relative}
+  .final-wrap::before,
+  .final-wrap::after{
+    content:'';position:absolute;top:50%;width:var(--stub);height:2px;background:var(--line);
+  }
+  .final-wrap::before{left:calc(-1 * var(--stub))}
+  .final-wrap::after{right:calc(-1 * var(--stub))}
+  .final-card{
+    background:var(--card);
+    border:1.5px solid var(--gold);
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(10,20,15,.10);
+  }
+  .final-card .fc-head{
+    text-align:center;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    padding:8px 10px 6px;
+    border-bottom:1px solid var(--card-line);
+  }
+  .third{
+    align-self:start;
+    justify-self:stretch;
+    margin-top:26px;
+  }
+  .third .match{border-style:dashed}
+  .third-label{
+    text-align:center;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+
+  /* ── 하단 일정 ── */
+  .schedule{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 24px 56px;
+  }
+  .schedule h2{
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:0 0 14px;
+  }
+  .sched-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:14px;
+  }
+  .sched-card{
+    background:var(--card);
+    border:1px solid var(--card-line);
+    border-radius:10px;
+    padding:14px 16px;
+  }
+  .sched-card.gold{border-color:var(--gold)}
+  .sched-card .tag{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:4px;
+  }
+  .sched-card.gold .tag{color:var(--gold)}
+  .sched-card .who{font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .sched-card .who .flag{width:21px;height:15px}
+  .sched-card .when{font-size:13px;color:var(--muted);margin-top:4px}
+
+  .foot{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 24px 44px;
+    font-size:12px;
+    color:var(--muted);
+  }
+
+  @media (prefers-reduced-motion:no-preference){
+    .match{transition:box-shadow .15s ease,transform .15s ease}
+    .match:hover{box-shadow:0 3px 12px rgba(10,20,15,.14);transform:translateY(-1px)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">FIFA World Cup 26 · Canada · Mexico · United States</p>
+  <h1>2026 북중미 월드컵 <span style="color:var(--gold)">토너먼트 대진표</span></h1>
+  <div class="tricolor"><i></i><i></i><i></i></div>
+  <p class="status"><strong>7월 12일 기준 — 8강 종료.</strong> 4강 진출: 프랑스 · 스페인 · 잉글랜드 · 아르헨티나. 결승은 7월 19일 뉴저지 메트라이프 스타디움.</p>
+</header>
+
+<p class="scroll-hint">◂ ▸ 좌우로 스크롤해서 전체 대진을 확인하세요</p>
+
+<div class="bracket-scroll"><div class="bracket-inner">
+  <div class="round-heads">
+    <div class="rh">32강<small>6.28 – 7.3</small></div>
+    <div class="rh">16강<small>7.4 – 7.7</small></div>
+    <div class="rh">8강<small>7.9 – 7.11</small></div>
+    <div class="rh">준결승<small>7.14</small></div>
+    <div class="rh center">결승<small>7.19</small></div>
+    <div class="rh">준결승<small>7.15</small></div>
+    <div class="rh">8강<small>7.9 – 7.11</small></div>
+    <div class="rh">16강<small>7.4 – 7.7</small></div>
+    <div class="rh">32강<small>6.28 – 7.3</small></div>
+  </div>
+
+  <div class="bracket">
+
+    <!-- 32강 (왼쪽) -->
+    <div class="col L join">
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/ca.png" alt="캐나다 국기"><span class="name">캐나다</span><span class="score">1</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/za.png" alt="남아공 국기"><span class="name">남아공</span><span class="score">0</span></div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/ma.png" alt="모로코 국기"><span class="name">모로코</span><span class="score">1</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/nl.png" alt="네덜란드 국기"><span class="name">네덜란드</span><span class="score">1</span></div>
+        <div class="note">승부차기 3–2</div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/py.png" alt="파라과이 국기"><span class="name">파라과이</span><span class="score">1</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/de.png" alt="독일 국기"><span class="name">독일</span><span class="score">1</span></div>
+        <div class="note">승부차기 4–3</div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/fr.png" alt="프랑스 국기"><span class="name">프랑스</span><span class="score">3</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/se.png" alt="스웨덴 국기"><span class="name">스웨덴</span><span class="score">0</span></div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/es.png" alt="스페인 국기"><span class="name">스페인</span><span class="score">3</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/at.png" alt="오스트리아 국기"><span class="name">오스트리아</span><span class="score">0</span></div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/pt.png" alt="포르투갈 국기"><span class="name">포르투갈</span><span class="score">2</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/hr.png" alt="크로아티아 국기"><span class="name">크로아티아</span><span class="score">1</span></div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/be.png" alt="벨기에 국기"><span class="name">벨기에</span><span class="score">3</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/sn.png" alt="세네갈 국기"><span class="name">세네갈</span><span class="score">2</span></div>
+        <div class="note">연장전</div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/us.png" alt="미국 국기"><span class="name">미국</span><span class="score">2</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/ba.png" alt="보스니아 국기"><span class="name">보스니아</span><span class="score">0</span></div>
+      </div></div>
+    </div>
+
+    <!-- 16강 (왼쪽) -->
+    <div class="col L join in">
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/ma.png" alt="모로코 국기"><span class="name">모로코</span><span class="score">3</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/ca.png" alt="캐나다 국기"><span class="name">캐나다</span><span class="score">0</span></div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/fr.png" alt="프랑스 국기"><span class="name">프랑스</span><span class="score">1</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/py.png" alt="파라과이 국기"><span class="name">파라과이</span><span class="score">0</span></div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/es.png" alt="스페인 국기"><span class="name">스페인</span><span class="score">1</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/pt.png" alt="포르투갈 국기"><span class="name">포르투갈</span><span class="score">0</span></div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/be.png" alt="벨기에 국기"><span class="name">벨기에</span><span class="score">4</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/us.png" alt="미국 국기"><span class="name">미국</span><span class="score">1</span></div>
+      </div></div>
+    </div>
+
+    <!-- 8강 (왼쪽) -->
+    <div class="col L join in">
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/fr.png" alt="프랑스 국기"><span class="name">프랑스</span><span class="score">2</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/ma.png" alt="모로코 국기"><span class="name">모로코</span><span class="score">0</span></div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/es.png" alt="스페인 국기"><span class="name">스페인</span><span class="score">2</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/be.png" alt="벨기에 국기"><span class="name">벨기에</span><span class="score">1</span></div>
+      </div></div>
+    </div>
+
+    <!-- 준결승 1 -->
+    <div class="col L in">
+      <div class="matchup"><div class="match next">
+        <div class="team"><img class="flag" src="https://flagcdn.com/w40/fr.png" alt="프랑스 국기"><span class="name">프랑스</span><span class="score">–</span></div>
+        <div class="team"><img class="flag" src="https://flagcdn.com/w40/es.png" alt="스페인 국기"><span class="name">스페인</span><span class="score">–</span></div>
+        <div class="note">7월 14일 · 댈러스(알링턴)</div>
+      </div></div>
+    </div>
+
+    <!-- 결승 -->
+    <div class="col final">
+      <div class="champion">
+        <svg class="trophy" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <path d="M13 6h18v10a9 9 0 0 1-18 0V6z" fill="var(--gold-bright)"/>
+          <path d="M13 8H7a7 7 0 0 0 7 9M31 8h6a7 7 0 0 1-7 9" stroke="var(--gold-bright)" stroke-width="2.5" fill="none"/>
+          <rect x="20" y="24" width="4" height="7" fill="var(--gold-bright)"/>
+          <rect x="14" y="31" width="16" height="4" rx="1" fill="var(--gold-bright)"/>
+          <rect x="12" y="35" width="20" height="4" rx="1" fill="var(--gold)"/>
+        </svg>
+        <div class="label">Champion</div>
+        <div class="tbd-txt">7월 19일 결정</div>
+      </div>
+      <div class="final-wrap">
+        <div class="final-card">
+          <div class="fc-head">Final · 메트라이프 스타디움</div>
+          <div class="team"><span class="flag tbd"></span><span class="name">준결승 1 승자</span><span class="score">–</span></div>
+          <div class="team"><span class="flag tbd"></span><span class="name">준결승 2 승자</span><span class="score">–</span></div>
+          <div class="note">7월 19일(일) · 뉴저지 이스트러더퍼드</div>
+        </div>
+      </div>
+      <div class="third">
+        <div class="third-label">3·4위전</div>
+        <div class="match">
+          <div class="team"><span class="flag tbd"></span><span class="name">준결승 패자</span><span class="score">–</span></div>
+          <div class="team"><span class="flag tbd"></span><span class="name">준결승 패자</span><span class="score">–</span></div>
+          <div class="note">7월 18일(토) · 마이애미</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 준결승 2 -->
+    <div class="col R in">
+      <div class="matchup"><div class="match next">
+        <div class="team"><img class="flag" src="https://flagcdn.com/w40/gb-eng.png" alt="잉글랜드 국기"><span class="name">잉글랜드</span><span class="score">–</span></div>
+        <div class="team"><img class="flag" src="https://flagcdn.com/w40/ar.png" alt="아르헨티나 국기"><span class="name">아르헨티나</span><span class="score">–</span></div>
+        <div class="note">7월 15일 · 애틀랜타</div>
+      </div></div>
+    </div>
+
+    <!-- 8강 (오른쪽) -->
+    <div class="col R join in">
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/gb-eng.png" alt="잉글랜드 국기"><span class="name">잉글랜드</span><span class="score">2</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/no.png" alt="노르웨이 국기"><span class="name">노르웨이</span><span class="score">1</span></div>
+        <div class="note">연장전</div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/ar.png" alt="아르헨티나 국기"><span class="name">아르헨티나</span><span class="score">3</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/ch.png" alt="스위스 국기"><span class="name">스위스</span><span class="score">1</span></div>
+        <div class="note">연장전</div>
+      </div></div>
+    </div>
+
+    <!-- 16강 (오른쪽) -->
+    <div class="col R join in">
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/gb-eng.png" alt="잉글랜드 국기"><span class="name">잉글랜드</span><span class="score">3</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/mx.png" alt="멕시코 국기"><span class="name">멕시코</span><span class="score">2</span></div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/no.png" alt="노르웨이 국기"><span class="name">노르웨이</span><span class="score">2</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/br.png" alt="브라질 국기"><span class="name">브라질</span><span class="score">0</span></div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/ar.png" alt="아르헨티나 국기"><span class="name">아르헨티나</span><span class="score">3</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/eg.png" alt="이집트 국기"><span class="name">이집트</span><span class="score">2</span></div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/ch.png" alt="스위스 국기"><span class="name">스위스</span><span class="score">0</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/co.png" alt="콜롬비아 국기"><span class="name">콜롬비아</span><span class="score">0</span></div>
+        <div class="note">승부차기 4–3</div>
+      </div></div>
+    </div>
+
+    <!-- 32강 (오른쪽) -->
+    <div class="col R join">
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/gb-eng.png" alt="잉글랜드 국기"><span class="name">잉글랜드</span><span class="score">2</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/cd.png" alt="DR 콩고 국기"><span class="name">DR 콩고</span><span class="score">1</span></div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/mx.png" alt="멕시코 국기"><span class="name">멕시코</span><span class="score">2</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/ec.png" alt="에콰도르 국기"><span class="name">에콰도르</span><span class="score">0</span></div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/no.png" alt="노르웨이 국기"><span class="name">노르웨이</span><span class="score">2</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/ci.png" alt="코트디부아르 국기"><span class="name">코트디부아르</span><span class="score">1</span></div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/br.png" alt="브라질 국기"><span class="name">브라질</span><span class="score">2</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/jp.png" alt="일본 국기"><span class="name">일본</span><span class="score">1</span></div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/ar.png" alt="아르헨티나 국기"><span class="name">아르헨티나</span><span class="score">3</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/cv.png" alt="카보베르데 국기"><span class="name">카보베르데</span><span class="score">2</span></div>
+        <div class="note">연장전</div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/eg.png" alt="이집트 국기"><span class="name">이집트</span><span class="score">1</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/au.png" alt="호주 국기"><span class="name">호주</span><span class="score">1</span></div>
+        <div class="note">승부차기 4–2</div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/ch.png" alt="스위스 국기"><span class="name">스위스</span><span class="score">2</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/dz.png" alt="알제리 국기"><span class="name">알제리</span><span class="score">0</span></div>
+      </div></div>
+      <div class="matchup"><div class="match">
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/co.png" alt="콜롬비아 국기"><span class="name">콜롬비아</span><span class="score">1</span></div>
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/gh.png" alt="가나 국기"><span class="name">가나</span><span class="score">0</span></div>
+      </div></div>
+    </div>
+
+  </div>
+</div></div>
+
+<section class="schedule">
+  <h2>남은 경기</h2>
+  <div class="sched-grid">
+    <div class="sched-card">
+      <div class="tag">준결승 1</div>
+      <div class="who"><img class="flag" src="https://flagcdn.com/w40/fr.png" alt="프랑스 국기">프랑스 vs 스페인 <img class="flag" src="https://flagcdn.com/w40/es.png" alt="스페인 국기"></div>
+      <div class="when">7월 14일(화) 오후 8시 · AT&amp;T 스타디움, 댈러스</div>
+    </div>
+    <div class="sched-card">
+      <div class="tag">준결승 2</div>
+      <div class="who"><img class="flag" src="https://flagcdn.com/w40/gb-eng.png" alt="잉글랜드 국기">잉글랜드 vs 아르헨티나 <img class="flag" src="https://flagcdn.com/w40/ar.png" alt="아르헨티나 국기"></div>
+      <div class="when">7월 15일(수) 오후 8시 · 메르세데스-벤츠 스타디움, 애틀랜타</div>
+    </div>
+    <div class="sched-card">
+      <div class="tag">3·4위전</div>
+      <div class="who">준결승 패자 vs 준결승 패자</div>
+      <div class="when">7월 18일(토) 오후 10시 · 마이애미</div>
+    </div>
+    <div class="sched-card gold">
+      <div class="tag">결승</div>
+      <div class="who">준결승 승자 vs 준결승 승자</div>
+      <div class="when">7월 19일(일) 오후 8시 · 메트라이프 스타디움, 뉴저지</div>
+    </div>
+  </div>
+</section>
+
+<p class="foot">2026년 7월 12일 기준 · 승자는 굵은 글씨와 금색 점수로 표시 · 시간은 미국 동부 현지시간 · 국기 이미지: flagcdn.com · 출처: CBS Sports, Sky Sports, Yahoo Sports</p>
+
+</body>
+</html>
