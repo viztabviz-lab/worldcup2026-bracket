@@ -235,7 +235,10 @@
     text-transform:uppercase;
     color:var(--gold);
   }
-  .champion .tbd-txt{font-size:12px;color:var(--muted);margin-top:2px}
+  .champion .tbd-txt{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    font-size:16px;color:var(--gold);margin-top:4px;
+  }
   .final-wrap{position:relative}
   .final-wrap::before,
   .final-wrap::after{
@@ -334,7 +337,7 @@
   <p class="eyebrow">FIFA World Cup 26 · Canada · Mexico · United States</p>
   <h1>2026 북중미 월드컵 <span style="color:var(--gold)">토너먼트 대진표</span></h1>
   <div class="tricolor"><i></i><i></i><i></i></div>
-  <p class="status"><strong>7월 12일 기준 — 8강 종료.</strong> 4강 진출: 프랑스 · 스페인 · 잉글랜드 · 아르헨티나. 결승은 한국시간 7월 20일(월) 오전 4시, 뉴저지 메트라이프 스타디움.</p>
+  <p class="status"><strong>전 경기 종료 — 스페인 우승.</strong> 한국시간 7월 20일(월) 뉴저지 메트라이프 스타디움에서 열린 결승에서<br>스페인이 연장 끝에 아르헨티나를 1-0으로 꺾고 2010년 이후 16년 만에 통산 2번째 정상에 올랐습니다.</p>
 </header>
 
 <p class="scroll-hint">◂ ▸ 좌우로 스크롤해서 전체 대진을 확인하세요</p>
@@ -427,10 +430,9 @@
 
     <!-- 준결승 1 -->
     <div class="col L in">
-      <div class="matchup"><div class="match next">
-        <div class="team"><img class="flag" src="https://flagcdn.com/w40/fr.png" alt="프랑스 국기"><span class="name">프랑스</span><span class="score">–</span></div>
-        <div class="team"><img class="flag" src="https://flagcdn.com/w40/es.png" alt="스페인 국기"><span class="name">스페인</span><span class="score">–</span></div>
-        <div class="note">7월 15일(수) 오전 4시 · 댈러스</div>
+      <div class="matchup"><div class="match">
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/fr.png" alt="프랑스 국기"><span class="name">프랑스</span><span class="score">0</span></div>
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/es.png" alt="스페인 국기"><span class="name">스페인</span><span class="score">2</span></div>
       </div></div>
     </div>
 
@@ -445,21 +447,21 @@
           <rect x="12" y="35" width="20" height="4" rx="1" fill="var(--gold)"/>
         </svg>
         <div class="label">Champion</div>
-        <div class="tbd-txt">7월 20일 결정</div>
+        <div class="tbd-txt"><img class="flag" src="https://flagcdn.com/w40/es.png" alt="스페인 국기"> <strong>스페인</strong></div>
       </div>
       <div class="final-wrap">
         <div class="final-card">
           <div class="fc-head">Final · 메트라이프 스타디움</div>
-          <div class="team"><span class="flag tbd"></span><span class="name">준결승 1 승자</span><span class="score">–</span></div>
-          <div class="team"><span class="flag tbd"></span><span class="name">준결승 2 승자</span><span class="score">–</span></div>
-          <div class="note">7월 20일(월) 오전 4시 · 뉴저지 이스트러더퍼드</div>
+          <div class="team win"><img class="flag" src="https://flagcdn.com/w40/es.png" alt="스페인 국기"><span class="name">스페인</span><span class="score">1</span></div>
+          <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/ar.png" alt="아르헨티나 국기"><span class="name">아르헨티나</span><span class="score">0</span></div>
+          <div class="note">연장전 · 7월 20일(월) 오전 4시 · 뉴저지 이스트러더퍼드</div>
         </div>
       </div>
       <div class="third">
         <div class="third-label">3·4위전</div>
         <div class="match">
-          <div class="team"><span class="flag tbd"></span><span class="name">준결승 패자</span><span class="score">–</span></div>
-          <div class="team"><span class="flag tbd"></span><span class="name">준결승 패자</span><span class="score">–</span></div>
+          <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/fr.png" alt="프랑스 국기"><span class="name">프랑스</span><span class="score">4</span></div>
+          <div class="team win"><img class="flag" src="https://flagcdn.com/w40/gb-eng.png" alt="잉글랜드 국기"><span class="name">잉글랜드</span><span class="score">6</span></div>
           <div class="note">7월 19일(일) 오전 6시 · 마이애미</div>
         </div>
       </div>
@@ -467,10 +469,9 @@
 
     <!-- 준결승 2 -->
     <div class="col R in">
-      <div class="matchup"><div class="match next">
-        <div class="team"><img class="flag" src="https://flagcdn.com/w40/gb-eng.png" alt="잉글랜드 국기"><span class="name">잉글랜드</span><span class="score">–</span></div>
-        <div class="team"><img class="flag" src="https://flagcdn.com/w40/ar.png" alt="아르헨티나 국기"><span class="name">아르헨티나</span><span class="score">–</span></div>
-        <div class="note">7월 16일(목) 오전 4시 · 애틀랜타</div>
+      <div class="matchup"><div class="match">
+        <div class="team lose"><img class="flag" src="https://flagcdn.com/w40/gb-eng.png" alt="잉글랜드 국기"><span class="name">잉글랜드</span><span class="score">1</span></div>
+        <div class="team win"><img class="flag" src="https://flagcdn.com/w40/ar.png" alt="아르헨티나 국기"><span class="name">아르헨티나</span><span class="score">2</span></div>
       </div></div>
     </div>
 
@@ -551,32 +552,32 @@
 </div></div>
 
 <section class="schedule">
-  <h2>남은 경기</h2>
+  <h2>최종 결과</h2>
   <div class="sched-grid">
     <div class="sched-card">
       <div class="tag">준결승 1</div>
-      <div class="who"><img class="flag" src="https://flagcdn.com/w40/fr.png" alt="프랑스 국기">프랑스 vs 스페인 <img class="flag" src="https://flagcdn.com/w40/es.png" alt="스페인 국기"></div>
+      <div class="who"><img class="flag" src="https://flagcdn.com/w40/fr.png" alt="프랑스 국기">프랑스 0 – 2 스페인 <img class="flag" src="https://flagcdn.com/w40/es.png" alt="스페인 국기"></div>
       <div class="when">7월 15일(수) 오전 4시 · AT&amp;T 스타디움, 댈러스</div>
     </div>
     <div class="sched-card">
       <div class="tag">준결승 2</div>
-      <div class="who"><img class="flag" src="https://flagcdn.com/w40/gb-eng.png" alt="잉글랜드 국기">잉글랜드 vs 아르헨티나 <img class="flag" src="https://flagcdn.com/w40/ar.png" alt="아르헨티나 국기"></div>
+      <div class="who"><img class="flag" src="https://flagcdn.com/w40/gb-eng.png" alt="잉글랜드 국기">잉글랜드 1 – 2 아르헨티나 <img class="flag" src="https://flagcdn.com/w40/ar.png" alt="아르헨티나 국기"></div>
       <div class="when">7월 16일(목) 오전 4시 · 메르세데스-벤츠 스타디움, 애틀랜타</div>
     </div>
     <div class="sched-card">
       <div class="tag">3·4위전</div>
-      <div class="who">준결승 패자 vs 준결승 패자</div>
+      <div class="who"><img class="flag" src="https://flagcdn.com/w40/fr.png" alt="프랑스 국기">프랑스 4 – 6 잉글랜드 <img class="flag" src="https://flagcdn.com/w40/gb-eng.png" alt="잉글랜드 국기"></div>
       <div class="when">7월 19일(일) 오전 6시 · 하드록 스타디움, 마이애미</div>
     </div>
     <div class="sched-card gold">
       <div class="tag">결승</div>
-      <div class="who">준결승 승자 vs 준결승 승자</div>
-      <div class="when">7월 20일(월) 오전 4시 · 메트라이프 스타디움, 뉴저지</div>
+      <div class="who"><img class="flag" src="https://flagcdn.com/w40/es.png" alt="스페인 국기">스페인 1 – 0 아르헨티나 <img class="flag" src="https://flagcdn.com/w40/ar.png" alt="아르헨티나 국기"></div>
+      <div class="when">연장전 · 7월 20일(월) 오전 4시 · 메트라이프 스타디움, 뉴저지</div>
     </div>
   </div>
 </section>
 
-<p class="foot">2026년 7월 12일 기준 · 승자는 굵은 글씨와 금색 점수로 표시 · 모든 날짜와 시간은 한국시간(KST) 기준 · 국기 이미지: flagcdn.com · 출처: CBS Sports, Sky Sports, Yahoo Sports</p>
+<p class="foot">2026년 7월 20일 전 경기 종료 기준 · 승자는 굵은 글씨와 금색 점수로 표시 · 모든 날짜와 시간은 한국시간(KST) 기준 · 국기 이미지: flagcdn.com · 출처: CBS Sports, Sky Sports, Yahoo Sports</p>
 
 </body>
 </html>
